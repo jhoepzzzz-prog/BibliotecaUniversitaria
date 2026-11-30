@@ -30,11 +30,11 @@ public class VentanaLogin extends JFrame {
         if(c.isEmpty()||pass.isEmpty()) {
             JOptionPane.showMessageDialog(this,"Completa todos los campos.","Campos vacíos",JOptionPane.WARNING_MESSAGE); return;
         }
-        UsuarioSesion u=servicio.autenticar(c,pass);
+        UsuarioSesion u; try {u=servicio.autenticar(c,pass);} catch(IllegalArgumentException ex){JOptionPane.showMessageDialog(this,ex.getMessage());return;}
         if(u==null) {
             JOptionPane.showMessageDialog(this,"Correo o contraseña incorrectos.","Error de acceso",JOptionPane.ERROR_MESSAGE);
             clave.setText(""); return;
         }
-        dispose(); new VentanaPrincipal(servicio,u).setVisible(true);
+        try {new VentanaPrincipal(servicio,u).setVisible(true);dispose();} catch(IllegalArgumentException ex){JOptionPane.showMessageDialog(this,ex.getMessage());}
     }
 }
