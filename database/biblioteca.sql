@@ -1,0 +1,9 @@
+CREATE DATABASE IF NOT EXISTS biblioteca_universitaria CHARACTER SET utf8mb4;
+USE biblioteca_universitaria;
+CREATE TABLE IF NOT EXISTS usuario(id INT AUTO_INCREMENT PRIMARY KEY,nombre VARCHAR(100) NOT NULL,correo VARCHAR(150) NOT NULL UNIQUE,clave VARCHAR(200) NOT NULL,tipo ENUM('Estudiante','Docente','Bibliotecario') NOT NULL);
+CREATE TABLE IF NOT EXISTS libro(id INT AUTO_INCREMENT PRIMARY KEY,titulo VARCHAR(200) NOT NULL,autor VARCHAR(150) NOT NULL,categoria VARCHAR(100) NOT NULL,stock INT NOT NULL CHECK(stock>=0));
+CREATE TABLE IF NOT EXISTS prestamo(id INT AUTO_INCREMENT PRIMARY KEY,usuario_id INT NOT NULL,libro_id INT NOT NULL,fecha DATE NOT NULL,devolucion DATE NULL,FOREIGN KEY(usuario_id) REFERENCES usuario(id),FOREIGN KEY(libro_id) REFERENCES libro(id),CHECK(devolucion IS NULL OR devolucion>=fecha));
+INSERT IGNORE INTO usuario(id,nombre,correo,clave,tipo) VALUES(1,'Ana Estudiante','estudiante@unsa.edu.pe','00112233445566778899aabbccddeeff:4e94476e7793ccf66fddcbc373716c3559e5c1ea0126ca6d916378efe3a4dc80','Estudiante');
+INSERT IGNORE INTO usuario(id,nombre,correo,clave,tipo) VALUES(2,'Carlos Docente','docente@unsa.edu.pe','00112233445566778899aabbccddeeff:4e94476e7793ccf66fddcbc373716c3559e5c1ea0126ca6d916378efe3a4dc80','Docente');
+INSERT IGNORE INTO usuario(id,nombre,correo,clave,tipo) VALUES(3,'Lucía Bibliotecaria','bibliotecario@unsa.edu.pe','00112233445566778899aabbccddeeff:4e94476e7793ccf66fddcbc373716c3559e5c1ea0126ca6d916378efe3a4dc80','Bibliotecario');
+INSERT IGNORE INTO libro(id,titulo,autor,categoria,stock) VALUES(1,'Cien años de soledad','Gabriel García Márquez','Novela',4),(2,'Don Quijote de la Mancha','Miguel de Cervantes','Clásico',3),(3,'Clean Code','Robert C. Martin','Programación',5),(4,'El principito','Antoine de Saint-Exupéry','Ficción',2),(5,'Java: Cómo programar','Paul Deitel','Programación',0);

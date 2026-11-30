@@ -24,6 +24,7 @@ public class VentanaPrincipal extends JFrame {
         historial=new PanelHistorial(servicio,usuario,this::actualizar);
         centro.add(catalogo,"catalogo");centro.add(panelPrestamos,"prestamos");centro.add(historial,"historial");
         bCat.addActionListener(e->mostrar("catalogo"));bPres.addActionListener(e->mostrar("prestamos"));bHist.addActionListener(e->mostrar("historial"));
+        if(usuario.tipo().equals("Bibliotecario") && servicio instanceof MySqlBibliotecaService bd){JButton admin=new JButton("Administración");menu.add(admin);centro.add(new PanelAdmin(bd,usuario,this::actualizar),"admin");admin.addActionListener(e->mostrar("admin"));}
         root.add(top,BorderLayout.NORTH);root.add(menu,BorderLayout.WEST);root.add(centro,BorderLayout.CENTER);setContentPane(root);
     }
     private void mostrar(String nombre){actualizar();cardLayout.show(centro,nombre);}

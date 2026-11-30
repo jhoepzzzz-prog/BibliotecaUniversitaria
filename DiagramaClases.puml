@@ -1,0 +1,22 @@
+@startuml
+abstract class Usuario { 
+ +getLimitePrestamos(): int
+}
+Usuario <|-- Estudiante
+Usuario <|-- Docente
+Usuario <|-- Bibliotecario
+interface BibliotecaService
+BibliotecaService <|.. DemoBibliotecaService
+BibliotecaService <|.. MySqlBibliotecaService
+MySqlBibliotecaService ..> Usuario
+MySqlBibliotecaService ..> Claves
+BibliotecaService ..> LibroDTO
+BibliotecaService ..> PrestamoDTO
+VentanaLogin ..> BibliotecaService
+VentanaPrincipal ..> BibliotecaService
+VentanaPrincipal *-- PanelCatalogo
+VentanaPrincipal *-- PanelPrestamos
+VentanaPrincipal *-- PanelHistorial
+VentanaPrincipal *-- PanelAdmin
+PanelAdmin ..> MySqlBibliotecaService
+@enduml
