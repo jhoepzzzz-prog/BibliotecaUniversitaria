@@ -1,22 +1,97 @@
-@startuml
-abstract class Usuario { 
- +getLimitePrestamos(): int
+﻿@startuml
+
+title BibliotecaUniversitaria - Diagrama de clases
+
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+package "Modelo" {
+
+    abstract class Usuario {
+        +getLimitePrestamos(): int
+    }
+
+    class Estudiante {
+        +getLimitePrestamos(): int
+    }
+
+    class Docente {
+        +getLimitePrestamos(): int
+    }
+
+    class Bibliotecario {
+        +getLimitePrestamos(): int
+    }
+
+    Usuario <|-- Estudiante
+    Usuario <|-- Docente
+    Usuario <|-- Bibliotecario
 }
-Usuario <|-- Estudiante
-Usuario <|-- Docente
-Usuario <|-- Bibliotecario
-interface BibliotecaService
-BibliotecaService <|.. DemoBibliotecaService
-BibliotecaService <|.. MySqlBibliotecaService
-MySqlBibliotecaService ..> Usuario
-MySqlBibliotecaService ..> Claves
-BibliotecaService ..> LibroDTO
-BibliotecaService ..> PrestamoDTO
-VentanaLogin ..> BibliotecaService
-VentanaPrincipal ..> BibliotecaService
-VentanaPrincipal *-- PanelCatalogo
-VentanaPrincipal *-- PanelPrestamos
-VentanaPrincipal *-- PanelHistorial
-VentanaPrincipal *-- PanelAdmin
-PanelAdmin ..> MySqlBibliotecaService
+
+package "Servicios" {
+
+    interface BibliotecaService
+
+    class DemoBibliotecaService
+    class MySqlBibliotecaService
+    class Claves
+    class UsuarioSesion
+    class LibroDTO
+    class PrestamoDTO
+
+    class ExportadorCSV {
+        {static} +exportar(Path, List<PrestamoDTO>): void
+    }
+
+    BibliotecaService <|.. DemoBibliotecaService
+    BibliotecaService <|.. MySqlBibliotecaService
+
+    MySqlBibliotecaService ..> Usuario
+    MySqlBibliotecaService ..> Claves
+
+    BibliotecaService ..> LibroDTO
+    BibliotecaService ..> PrestamoDTO
+    BibliotecaService ..> UsuarioSesion
+
+    ExportadorCSV ..> PrestamoDTO
+}
+
+package "Interfaz grafica - Java Swing" {
+
+    class Main
+    class Estilos
+    class VentanaLogin
+    class VentanaPrincipal
+    class PanelCatalogo
+    class PanelPrestamos
+    class PanelHistorial
+    class PanelAdmin
+
+    Main ..> VentanaLogin
+    Main ..> DemoBibliotecaService
+    Main ..> MySqlBibliotecaService
+
+    VentanaLogin ..> BibliotecaService
+    VentanaLogin ..> VentanaPrincipal
+    VentanaPrincipal ..> BibliotecaService
+
+    VentanaPrincipal *-- PanelCatalogo
+    VentanaPrincipal *-- PanelPrestamos
+    VentanaPrincipal *-- PanelHistorial
+    VentanaPrincipal *-- PanelAdmin
+
+    PanelCatalogo ..> BibliotecaService
+    PanelPrestamos ..> BibliotecaService
+    PanelHistorial ..> BibliotecaService
+    PanelHistorial ..> ExportadorCSV
+    PanelAdmin ..> MySqlBibliotecaService
+
+    PanelCatalogo ..> Estilos
+    PanelPrestamos ..> Estilos
+    PanelHistorial ..> Estilos
+    PanelAdmin ..> Estilos
+    VentanaLogin ..> Estilos
+}
+
 @enduml
