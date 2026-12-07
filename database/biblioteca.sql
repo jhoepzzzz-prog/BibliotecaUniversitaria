@@ -1,3 +1,4 @@
+SET NAMES utf8mb4;
 CREATE DATABASE IF NOT EXISTS biblioteca_universitaria CHARACTER SET utf8mb4;
 USE biblioteca_universitaria;
 CREATE TABLE IF NOT EXISTS usuario(id INT AUTO_INCREMENT PRIMARY KEY,nombre VARCHAR(100) NOT NULL,correo VARCHAR(150) NOT NULL UNIQUE,clave VARCHAR(200) NOT NULL,tipo ENUM('Estudiante','Docente','Bibliotecario') NOT NULL);
